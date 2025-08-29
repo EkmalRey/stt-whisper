@@ -1,0 +1,42 @@
+name: whisper
+
+services:
+  whisper-api:
+    container_name: whisper-api
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5004:8000"
+    volumes:
+      # Optional: Mount a cache directory for Whisper models
+      - ./whisper_models:/root/.cache/whisper
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - cloudflare-net
+
+  webapp:
+    container_name: whisper-webapp
+    build:
+      context: ./webapp
+      dockerfile: Dockerfile
+    ports:
+      - "5005:80"
+    volumes:
+      # Mount webapp files for live development - no rebuild needed!
+      - ./webapp:/usr/share/nginx/html:ro
+    depends_on:
+      - whisper-api
+    restart: unless-stopped
+    labels:
+      - "cloudflare.tunnel.enable=true"
+      - "cloudflare.tunnel.hostname=whisper.ekmalrey.studio"
+      - "cloudflare.tunnel.service=http://webapp:80"
+    networks:
+      - cloudflare-net
+
+networks:
+  cloudflare-net:
+    external: true

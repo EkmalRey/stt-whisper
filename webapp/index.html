@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whisper-AI</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🎙️</div>
+                    <h1>Whisper AI</h1>
+                </div>
+                <p class="subtitle">Advanced speech recognition & translation</p>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="upload-section">
+                <div class="file-upload" id="fileUpload">
+                    <input type="file" id="audioFile" accept="audio/*,video/*" required>
+                    <label for="audioFile" class="file-label" id="fileLabel">
+                        <div class="file-icon">📁</div>
+                        <div class="file-text">
+                            <span class="file-title">Choose audio or video file</span>
+                            <span class="file-subtitle">Drag & drop or click to browse</span>
+                        </div>
+                    </label>
+                    <div class="file-info" id="fileInfo"></div>
+                </div>
+
+                <div class="options-grid">
+                    <!-- Model Selection -->
+                    <div class="option-card">
+                        <label class="option-label">
+                            <span class="label-icon">🧠</span>
+                            AI Model
+                        </label>
+                        <div class="model-grid">
+                            <div class="model-option">
+                                <input type="radio" id="modelTiny" name="model" value="tiny">
+                                <label for="modelTiny" class="model-label">
+                                    <div class="model-icon">⚡</div>
+                                    <div class="model-text">
+                                        <span class="model-title">Tiny</span>
+                                        <span class="model-desc">Fastest (~39MB)</span>
+                                    </div>
+                                    <div class="model-status-badge" data-model="tiny">⬇️</div>
+                                </label>
+                            </div>
+                            <div class="model-option">
+                                <input type="radio" id="modelBase" name="model" value="base" checked>
+                                <label for="modelBase" class="model-label">
+                                    <div class="model-icon">⚖️</div>
+                                    <div class="model-text">
+                                        <span class="model-title">Base</span>
+                                        <span class="model-desc">Balanced (~74MB)</span>
+                                    </div>
+                                    <div class="model-status-badge" data-model="base">⬇️</div>
+                                </label>
+                            </div>
+                            <div class="model-option">
+                                <input type="radio" id="modelSmall" name="model" value="small">
+                                <label for="modelSmall" class="model-label">
+                                    <div class="model-icon">🎯</div>
+                                    <div class="model-text">
+                                        <span class="model-title">Small</span>
+                                        <span class="model-desc">Better (~244MB)</span>
+                                    </div>
+                                    <div class="model-status-badge" data-model="small">⬇️</div>
+                                </label>
+                            </div>
+                            <div class="model-option">
+                                <input type="radio" id="modelMedium" name="model" value="medium">
+                                <label for="modelMedium" class="model-label">
+                                    <div class="model-icon">🎬</div>
+                                    <div class="model-text">
+                                        <span class="model-title">Medium</span>
+                                        <span class="model-desc">High quality (~769MB)</span>
+                                    </div>
+                                    <div class="model-status-badge" data-model="medium">⬇️</div>
+                                </label>
+                            </div>
+                            <div class="model-option">
+                                <input type="radio" id="modelLarge" name="model" value="large">
+                                <label for="modelLarge" class="model-label">
+                                    <div class="model-icon">👑</div>
+                                    <div class="model-text">
+                                        <span class="model-title">Large</span>
+                                        <span class="model-desc">Best quality (~1550MB)</span>
+                                    </div>
+                                    <div class="model-status-badge" data-model="large">⬇️</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Toggle -->
+                    <div class="option-card">
+                        <label class="option-label">
+                            <span class="label-icon">⚙️</span>
+                            Task
+                        </label>
+                        <div class="toggle-container">
+                            <input type="radio" id="taskTranscribe" name="task" value="transcribe" checked>
+                            <input type="radio" id="taskTranslate" name="task" value="translate">
+                            <div class="toggle-switch">
+                                <label for="taskTranscribe" class="toggle-option">
+                                    <span class="toggle-icon">📝</span>
+                                    Transcribe
+                                </label>
+                                <label for="taskTranslate" class="toggle-option">
+                                    <span class="toggle-icon">🌐</span>
+                                    Translate
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Format -->
+                    <div class="option-card">
+                        <label class="option-label">
+                            <span class="label-icon">📄</span>
+                            Output Format
+                        </label>
+                        <div class="format-grid">
+                            <div class="format-option">
+                                <input type="radio" id="outputText" name="output" value="text" checked>
+                                <label for="outputText" class="format-label">
+                                    <div class="format-icon">📝</div>
+                                    <div class="format-text">
+                                        <span class="format-title">Text</span>
+                                        <span class="format-desc">Plain transcript</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="format-option">
+                                <input type="radio" id="outputJson" name="output" value="json">
+                                <label for="outputJson" class="format-label">
+                                    <div class="format-icon">📊</div>
+                                    <div class="format-text">
+                                        <span class="format-title">JSON</span>
+                                        <span class="format-desc">Full metadata</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="format-option">
+                                <input type="radio" id="outputSrt" name="output" value="srt">
+                                <label for="outputSrt" class="format-label">
+                                    <div class="format-icon">🎬</div>
+                                    <div class="format-text">
+                                        <span class="format-title">SRT</span>
+                                        <span class="format-desc">Subtitles</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="format-option">
+                                <input type="radio" id="outputDetailed" name="output" value="detailed">
+                                <label for="outputDetailed" class="format-label">
+                                    <div class="format-icon">🔍</div>
+                                    <div class="format-text">
+                                        <span class="format-title">Detailed</span>
+                                        <span class="format-desc">Timestamps + confidence</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="transcribeBtn" class="transcribe-btn" disabled>
+                    <span class="btn-icon">✨</span>
+                    <span class="btn-text">Start Processing</span>
+                </button>
+            </div>
+
+            <!-- Processing Logs -->
+            <div class="logs-section" id="logsSection">
+                <div class="logs-header">
+                    <h3>Processing Status</h3>
+                    <div class="logs-toggle" id="logsToggle">📋</div>
+                </div>
+                <div class="logs-content" id="logsContent">
+                    <!-- Logs will be populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="results-header">
+                    <h3>Results</h3>
+                    <div class="results-meta" id="resultsMeta"></div>
+                </div>
+                <div class="results-content">
+                    <pre id="resultsText"></pre>
+                </div>
+                <div class="results-actions">
+                    <button id="copyBtn" class="action-btn copy-btn">
+                        <span class="btn-icon">📋</span>
+                        Copy
+                    </button>
+                    <button id="downloadBtn" class="action-btn download-btn">
+                        <span class="btn-icon">💾</span>
+                        Download
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div class="error-section" id="errorSection">
+                <div class="error-content">
+                    <div class="error-icon">⚠️</div>
+                    <div class="error-text">
+                        <h3>Processing Error</h3>
+                        <p id="errorMessage"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by OpenAI Whisper • Built with FastAPI & Docker</p>
+        </footer>
+        </div>
+
+        <script src="script.js?v=2"></script>
+    </body>
+</html>
